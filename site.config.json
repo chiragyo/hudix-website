@@ -1,5 +1,5 @@
 {
-  "siteUrl": "",
+  "siteUrl": "https://chiragyo.github.io/hudix-website",
   "play": {
     "live": false,
     "url": "https://play.google.com/store/apps/details?id=com.hudix.pro",
@@ -12,7 +12,7 @@
     "contactEmail": "",
     "postalAddress": "",
     "courtCity": "",
-    "hostingProvider": "",
+    "hostingProvider": "GitHub Pages (GitHub, Inc.)",
     "effectiveDate": ""
   }
 }

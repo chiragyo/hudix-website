@@ -11,6 +11,7 @@ Needs Node 18 or newer. There is nothing to install.
 | `npm run build` | Builds `src/` into `dist/` |
 | `npm run check` | Builds, then checks links, anchors, images, headings, titles and structured data, and lists what is still to fill in |
 | `npm run release` | The same, but fails while anything is still to fill in. Run it before going live |
+| `npm run deploy` | Checks, then publishes to GitHub Pages |
 | `npm run serve` | Previews `dist/` at http://localhost:4173 |
 
 `dist/` is generated and not committed. All links are relative, so the site works at a domain root or in a subfolder.
@@ -19,7 +20,7 @@ Needs Node 18 or newer. There is nothing to install.
 
 Everything below is set in `site.config.json`.
 
-1. **`siteUrl`**: the final address, for example `https://your-domain.example`. Until it is set there are no canonical links, share image or sitemap. The `SITE_URL` environment variable overrides it.
+1. **`siteUrl`**: the final address, currently the GitHub Pages address. Without it there are no canonical links, share image or sitemap. The `SITE_URL` environment variable overrides it.
 2. **`legal`**: developer name, contact email, postal address, court city (Gujarat), hosting provider and effective date. Empty fields show as highlighted placeholders on the privacy and terms pages.
 3. Have a lawyer review `src/pages/privacy/` and `src/pages/terms/`. They were written from the app's code and are not legal advice.
 4. **When the app is public on Google Play**, set `play.live` to `true`. Every "Coming soon" button becomes a Play Store link. Set `play.price` only if it matches the Play listing.
@@ -47,6 +48,7 @@ Everything below is set in `site.config.json`.
 site.config.json   settings to fill in
 build.mjs          templates to dist/
 check.mjs          site checks
+deploy.sh          publishes to GitHub Pages
 src/pages/         one HTML file per page, with its title and description at the top
 src/partials/      layout, header, footer, icons
 src/assets/        CSS, JavaScript, font, images
@@ -55,4 +57,8 @@ src/data/          reviews
 
 ## Deploying
 
-No host is configured. Any static host works: build with `npm run build`, publish `dist/`, and serve `404.html` for missing pages. The hosting provider named in the privacy policy must match the one used.
+The site is hosted on GitHub Pages at https://chiragyo.github.io/hudix-website/. Commit your changes, then run `npm run deploy`. It checks the site and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves. A failed check stops the publish. Pushing to `main` alone does not update the live site.
+
+To use your own domain, set it in the repository's Pages settings and change `siteUrl` in `site.config.json`. In a subfolder address, search engines ignore `robots.txt`, so submit `sitemap.xml` in Google Search Console yourself.
+
+If you move to another host, update `legal.hostingProvider`, which the privacy policy names.
