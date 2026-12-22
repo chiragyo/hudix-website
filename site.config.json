@@ -8,11 +8,11 @@
   },
   "app": { "version": "1.13.0", "minAndroid": "8.0" },
   "legal": {
-    "developerName": "",
-    "contactEmail": "",
-    "postalAddress": "",
-    "courtCity": "",
+    "developerName": "Chirag Prajapati",
+    "contactEmail": "team.mrityonjayagames@gmail.com",
+    "postalAddress": "Ahmedabad",
+    "courtCity": "Ahmedabad",
     "hostingProvider": "GitHub Pages (GitHub, Inc.)",
-    "effectiveDate": ""
+    "effectiveDate": "22 December 2026"
   }
 }
