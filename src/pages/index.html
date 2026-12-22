@@ -1,0 +1,159 @@
+<!--json
+{ "title": "Hudix Pro: Game Mode Launcher with a Live HUD for Android", "description": "Hudix Pro is an Android game launcher with a live HUD. One tap silences notifications, pauses background sync and shows ping, battery heat and free RAM." }
+-->
+<section class="hero" data-mode="on">
+  <canvas class="streaks" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Your phone, in game mode.</h1>
+      <p class="lead">Hudix Pro is an Android game launcher with a live HUD. One tap silences notifications, pauses background sync and keeps ping, battery heat and free RAM in view. When you stop playing, every setting goes back.</p>
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Game mode demo"><span class="track"><span class="knob"></span></span><span class="switch-label" aria-hidden="true"><span>Game mode</span> <b class="when-on">on</b><b class="when-off">off</b></span></button>
+      <p class="hint">Flip it to see what your match looks like without it.</p>
+      <div class="cta">
+        {{#live}}<a class="btn" href="{{playUrl}}" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>{{/live}}{{^live}}<a class="btn" href="#download"><svg aria-hidden="true"><use href="#i-play"/></svg>Coming soon to Google Play</a>{{/live}}
+        <a class="link" href="#hud">Try the HUD</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="ring" aria-hidden="true"></span>
+      <img class="operator" src="{{root}}assets/img/operator-900.webp" srcset="{{root}}assets/img/operator-520.webp 520w, {{root}}assets/img/operator-900.webp 900w" sizes="(max-width: 860px) 82vw, 46vw" width="900" height="1023" alt="A masked game soldier, the Hudix Pro artwork" fetchpriority="high">
+      <div class="hud hero-hud" aria-hidden="true"><i class="bar"></i><span class="m good"><svg><use href="#i-speed"/></svg>24 ms</span><span class="m"><svg><use href="#i-thermo"/></svg>33°</span><span class="m"><svg><use href="#i-battery"/></svg>92%</span></div>
+      <ul class="noise" aria-hidden="true">
+        <li><b>Group chat</b>You up? 😂 +14 messages</li>
+        <li><b>Cloud backup</b>Uploading 214 photos</li>
+        <li><b>App store</b>Updating 3 apps</li>
+        <li><b>Shopping</b>Flash sale ends in 10 min</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="facts">
+    <li>No ads</li><li>No subscription</li><li>No account</li><li>No tracking</li><li>15 languages</li><li>Phones, tablets and foldables</li>
+  </ul>
+</section>
+
+<section class="band boost" id="boost">
+  <div class="split">
+    <figure class="phone"><img src="{{root}}assets/img/screen-boost-720.webp" srcset="{{root}}assets/img/screen-boost-360.webp 360w, {{root}}assets/img/screen-boost-720.webp 720w" sizes="(max-width: 860px) 70vw, 340px" width="720" height="1600" loading="lazy" alt="Boost mode preparing a game: background apps closed, account sync paused and Do Not Disturb on, with two steps still running"></figure>
+    <div>
+      <h2>One tap changes these. Quitting changes them back.</h2>
+      <p>Boost runs before each match you start. Hudix Pro writes down your settings first, so they are restored when you finish, even if the app was closed unexpectedly.</p>
+      <table class="swap">
+        <thead><tr><th scope="col">What</th><th scope="col">During the match</th><th scope="col">Afterwards</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-dnd"/></svg>Notifications</th><td>Silenced. Starred contacts and repeat callers still ring</td><td>Your own Do Not Disturb setting</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-auto"/></svg>Account sync</th><td>Paused</td><td>Back on</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-screen_on"/></svg>Screen</th><td>Stays awake in lobbies and loading screens</td><td>Dims and locks as usual</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-net_off"/></svg>Other apps’ internet <em>optional</em></th><td>Held back while the game is on screen. Your game and voice chat stay online</td><td>Every app back online</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-memory"/></svg>Background apps <em>Android 13 and older</em></th><td>Closed: all of them, or only the ones you pick</td><td>Open them again when you like</td></tr>
+        </tbody>
+      </table>
+      <p class="after">After every match, a report lists what boost did and what it couldn’t.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hudlab" id="hud">
+  <div class="stage">
+    <picture><source media="(max-width: 700px)" srcset="{{root}}assets/img/scene-tall-720.webp" width="720" height="936"><img src="{{root}}assets/img/scene-1600.webp" srcset="{{root}}assets/img/scene-800.webp 800w, {{root}}assets/img/scene-1600.webp 1600w" sizes="100vw" width="1600" height="720" loading="lazy" alt="A game scene with a soldier in a ruined street at sunset"></picture>
+    <div class="stage-copy"><h2>The live HUD, exactly as busy as you want it</h2><p>Pick your numbers, drag it anywhere, tuck it to the edge. This demo uses sample readings.</p></div>
+    <div class="hud live" id="demo-hud" tabindex="0" role="group" aria-label="Demo HUD. Use the arrow keys to move it."></div>
+  </div>
+  <form class="controls" id="hud-form" aria-label="HUD demo settings">
+    <fieldset><legend>Style</legend><div class="seg"><label><input type="radio" name="style" value="mini" checked><span>Mini</span></label><label><input type="radio" name="style" value="detailed"><span>Detailed</span></label></div></fieldset>
+    <fieldset class="metrics"><legend>Show on the HUD</legend><div class="chips" id="metric-chips"></div></fieldset>
+    <fieldset><legend><label for="opacity">Opacity</label></legend><input type="range" id="opacity" min="40" max="100" value="100"></fieldset>
+    <p id="hud-note" role="status">Mini shows up to three values. Ping, temperature and battery come first.</p>
+  </form>
+</section>
+
+<section class="band screens" id="screens">
+  <div class="head"><div><h2>Inside the app</h2><p>Real screens from Hudix Pro {{version}}, captured on an Android emulator. The games shown are made-up samples.</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Previous screenshots"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><button type="button" data-dir="1" aria-label="More screenshots"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></div></div>
+  <ul class="strip" tabindex="0" aria-label="App screenshots">
+    <li><div class="phone"><img src="{{root}}assets/img/screen-dashboard-360.webp" srcset="{{root}}assets/img/screen-dashboard-360.webp 360w, {{root}}assets/img/screen-dashboard-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Home dashboard with live Wi-Fi and mobile data ping, memory, heat and battery gauges, and boost mode on"></div><h3>Compare Wi-Fi and mobile data</h3><p>Live ping on both, side by side, so you know which one to play on.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-library-360.webp" srcset="{{root}}assets/img/screen-library-360.webp 360w, {{root}}assets/img/screen-library-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Game library with six sample games in a grid, sorted by recent"></div><h3>All your games in one launcher</h3><p>Found automatically. Each can have its own HUD, boost and sound settings.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-check-360.webp" srcset="{{root}}assets/img/screen-check-360.webp 360w, {{root}}assets/img/screen-check-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Pre-match check with battery, temperature, memory and storage fine, and a warning that ping is high"></div><h3>A check before you queue</h3><p>Battery, heat, memory, storage and ping. Here it warns that ping is high.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-auto-360.webp" srcset="{{root}}assets/img/screen-auto-360.webp 360w, {{root}}assets/img/screen-auto-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Auto game mode switched on, with the two permissions it uses"></div><h3>Auto game mode</h3><p>Optional. Open a game from anywhere and game mode starts by itself.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-graphics-360.webp" srcset="{{root}}assets/img/screen-graphics-360.webp 360w, {{root}}assets/img/screen-graphics-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Graphics guide suggesting low graphics quality and the highest frame rate for a mid-range device"></div><h3>A graphics guide, not a GFX tool</h3><p>What to pick in each game’s own menu. No game files are touched.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-hardware-360.webp" srcset="{{root}}assets/img/screen-hardware-360.webp 360w, {{root}}assets/img/screen-hardware-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Hardware check rating the device as mid-range, with memory and Vulkan lifting it and the 60 Hz screen holding it back"></div><h3>Know your phone’s class</h3><p>An estimate from its memory, screen and graphics support, with the reasons.</p></li>
+    <li><div class="phone"><img src="{{root}}assets/img/screen-tools-360.webp" srcset="{{root}}assets/img/screen-tools-360.webp 360w, {{root}}assets/img/screen-tools-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Tools screen with boost, network check, graphics guide, test kit, reflex trainer and HUD only"></div><h3>Tools for the rest</h3><p>Touch and dead pixel tests, controller drift, and a 30-second reflex trainer.</p></li>
+  </ul>
+  <p class="more"><a class="link" href="{{root}}features/">See every feature</a></p>
+</section>
+
+<section class="band honest" id="honest">
+  <div class="honest-in">
+    <h2>What it won’t promise</h2>
+    <p class="big">No ordinary app can read another game’s FPS, change its resolution or move its server closer without going around Android’s rules. So Hudix Pro doesn’t claim to.</p>
+    <dl>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>More FPS</dt><dd>Boost removes interruptions. It can’t make a phone faster than its hardware.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Lower ping</dt><dd>It measures your connection so you can choose the better one. It can’t change the route to a game’s server.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Edited game files</dt><dd>It never touches a game’s files or memory, and never injects anything.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Mystery numbers</dt><dd>Every reading says what it measures. Ping is a connection to a public server, not the game’s own.</dd></div>
+    </dl>
+    <p><a class="link" href="{{root}}guides/do-game-boosters-work/">Read: do game booster apps really work?</a></p>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Add your games</h3><p>Hudix Pro finds the games it recognises. You can add any other app you play.</p></li>
+    <li><h3>Turn on what you want</h3><p>Switch on boost, choose who can still call, and pick the numbers for your HUD. Permissions are asked only when a feature needs one.</p></li>
+    <li><h3>Play</h3><p>Tap Enter game mode, use the home screen widget, or let auto game mode start for you. Tap the HUD for brightness, volume and a timer.</p></li>
+    <li><h3>See what happened</h3><p>Quit the game and your settings return. The report shows time played, battery used, heat, ping and what boost did.</p></li>
+  </ol>
+  <figure class="tablet"><img src="{{root}}assets/img/store-tablet-1600.webp" srcset="{{root}}assets/img/store-tablet-800.webp 800w, {{root}}assets/img/store-tablet-1600.webp 1600w" sizes="(max-width: 1240px) 92vw, 1160px" width="1600" height="900" loading="lazy" alt="Hudix Pro on a tablet: live status on the left, a grid of games on the right"><figcaption>On tablets and unfolded foldables, status and games sit side by side. Store artwork with sample games and readings.</figcaption></figure>
+</section>
+
+<section class="band private" id="privacy">
+  <div class="split even">
+    <div>
+      <h2>Your matches stay your business</h2>
+      <p>The app has no ads, no analytics and no third-party SDKs. There is no Hudix server for it to send anything to. Your play history lives on your device, and you can wipe it in Settings.</p>
+      <p>It goes online for one thing: timing a connection to a public server to show your ping.</p>
+      <p><a class="link" href="{{root}}privacy/">Read the privacy policy</a></p>
+    </div>
+    <div>
+      <h3>Permissions, and what each is for</h3>
+      <dl class="perms">
+        <div><dt>Display over other apps</dt><dd>The HUD</dd></div>
+        <div><dt>Usage access</dt><dd>Knowing when a game opens or closes</dd></div>
+        <div><dt>Do Not Disturb</dt><dd>Silencing notifications during a match</dd></div>
+        <div><dt>Modify system settings</dt><dd>Brightness and rotation lock, if you use them</dd></div>
+        <div><dt>VPN</dt><dd>The optional internet pause, which runs only on your device</dd></div>
+        <div><dt>Notifications</dt><dd>Session controls and match summaries</dd></div>
+      </dl>
+      <p class="quiet">All optional. Say no and only that feature is skipped.</p>
+    </div>
+  </div>
+</section>
+
+{{#hasReviews}}<section class="band reviews" id="reviews"><h2>What players say on Google Play</h2><ul>{{reviewsHtml}}</ul></section>{{/hasReviews}}
+
+<section class="band faq" id="faq">
+  <h2>Questions players ask</h2>
+  <div class="qa">
+    <details><summary>When can I download Hudix Pro?</summary><p>{{#live}}Now. It is on <a href="{{playUrl}}" rel="noopener">Google Play</a>.{{/live}}{{^live}}It isn’t on Google Play yet. Version {{version}} is being tested, and the download button will appear on this page when the listing goes live.{{/live}}</p></details>
+    <details><summary>Will it increase my FPS?</summary><p>We don’t promise that. Boost clears the way for the game: fewer interruptions and, where Android allows it, fewer apps in memory. How much that helps depends on your phone and the game. For frame rate, the graphics guide usually makes the bigger difference, because it tells you what to set inside the game.</p></details>
+    <details><summary>Can it lower my ping?</summary><p>No app on your phone can move a game’s server closer. Hudix Pro shows ping on Wi-Fi and mobile data so you can pick the better one, and it can pause other apps’ internet so downloads and backups don’t compete with your match. A built-in check measures whether the pause helps on your connection.</p></details>
+    <details><summary>Can I get banned for using it?</summary><p>Hudix Pro never edits game files, reads game memory or injects anything into a game. It uses only the features Android gives to ordinary apps. Each game sets its own rules, though, so check them if you’re unsure. Some games show a warning when a VPN is on. If yours does, leave the internet pause off.</p></details>
+    <details><summary>Why does it ask for a VPN?</summary><p>Only the optional internet pause uses it. Android has no other way for an app to hold back other apps’ internet. The VPN runs entirely on your phone, connects to no server, and stops when you leave the game. If you already use another VPN, Hudix Pro leaves it alone and skips the pause.</p></details>
+    <details><summary>Can family still call me during a match?</summary><p>Yes. By default your starred contacts can ring, and so can anyone who calls twice within 15 minutes. You can change that to all contacts, everyone or no one.</p></details>
+    <details><summary>Which phones and games does it work with?</summary><p>Phones, tablets and foldables with Android {{minAndroid}} or newer. It can launch any game or app installed on your device. A few features depend on your Android version: heat levels need Android 10 or newer, and closing background apps works on Android 13 and older.</p></details>
+    <details><summary>Does it run in the background all the time?</summary><p>No. It runs while a game session is active. If you turn on auto game mode, it also waits quietly for a game to open and shows a notification while it does, with a button to turn it off.</p></details>
+    <details><summary>What does it cost?</summary><p>It’s a paid app with a single purchase. There are no ads, subscriptions or in-app purchases. Google Play shows the price for your country.</p></details>
+    {{^hasReviews}}<details><summary>Where are the reviews?</summary><p>There aren’t any yet, because the app {{#live}}has only just launched{{/live}}{{^live}}hasn’t launched{{/live}}. This page will only ever show real Google Play reviews, word for word.</p></details>{{/hasReviews}}
+  </div>
+</section>
+
+<section class="last" id="download">
+  <canvas class="streaks" aria-hidden="true"></canvas>
+  <img src="{{root}}assets/img/icon-192.png" width="112" height="112" loading="lazy" alt="Hudix Pro app icon">
+  {{#live}}<h2>Ready for your next match</h2>
+  <p>One purchase. No ads, no subscription, no account.</p>
+  <a class="btn" href="{{playUrl}}" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>{{/live}}
+  {{^live}}<h2>Coming soon to Google Play</h2>
+  <p>Version {{version}} is in testing now. When it launches, this is where the download button will be. Until then, please don’t install Hudix Pro from anywhere else.</p>
+  <a class="btn" href="{{root}}features/">Explore the features</a>{{/live}}
+  <p class="quiet">Android {{minAndroid}} and newer</p>
+</section>

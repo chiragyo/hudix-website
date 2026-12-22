@@ -1,0 +1,14 @@
+{
+  "name": "hudix-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing website for Hudix Pro, a game mode launcher with a live HUD for Android.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs && node check.mjs",
+    "release": "node build.mjs && node check.mjs --release",
+    "serve": "node serve.mjs"
+  }
+}

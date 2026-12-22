@@ -1,0 +1,12 @@
+<header class="top">
+  <a class="brand" href="{{root}}" aria-label="Hudix Pro home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Hudix</span><b>PRO</b></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="{{root}}features/">Features</a>
+    <a href="{{root}}#hud">Live HUD</a>
+    <a href="{{root}}#screens">Screenshots</a>
+    <a href="{{root}}guides/">Guides</a>
+    <a href="{{root}}#faq">FAQ</a>
+    {{#live}}<a class="btn small" href="{{playUrl}}" rel="noopener">Get the app</a>{{/live}}{{^live}}<a class="btn small" href="{{root}}#download">Coming soon</a>{{/live}}
+  </nav>
+</header>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}{{canonical}}
+<meta property="og:type" content="{{ogType}}"><meta property="og:site_name" content="Hudix Pro"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}"><meta name="twitter:card" content="summary_large_image">
+{{ogImage}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#06343c"><meta name="color-scheme" content="dark">
+<link rel="icon" href="{{root}}favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="{{root}}assets/img/icon-192.png"><link rel="apple-touch-icon" href="{{root}}assets/img/icon-180.png"><link rel="manifest" href="{{root}}site.webmanifest">
+<link rel="preload" href="{{root}}assets/fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v={{cssV}}">
+<script src="{{root}}assets/js/site.js?v={{jsV}}" defer></script>
+{{jsonld}}
+</head>
+<body>
+{{icons}}
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+<main id="main" tabindex="-1">
+{{main}}
+</main>
+{{footer}}
+</body>
+</html>
