@@ -32,7 +32,7 @@ Everything below is set in `site.config.json`.
 ## When the app changes
 
 - Update `app.version` and `app.minAndroid` in `site.config.json`.
-- Check the features page, the FAQ and the privacy policy against the new release, especially permissions, network requests and backup behaviour.
+- Check the features page, the FAQ and the privacy policy against the new release, especially permissions, network requests, Firebase events (the app’s `docs/ANALYTICS.md`) and backup behaviour. Change `legal.effectiveDate` whenever a policy changes.
 - Replace screenshots if the screens changed.
 
 ## Images

@@ -27,13 +27,13 @@
     </div>
   </div>
   <ul class="facts">
-    <li>No ads</li><li>No subscription</li><li>No account</li><li>No tracking</li><li>15 languages</li><li>Phones, tablets and foldables</li>
+    <li>No ads</li><li>No subscription</li><li>No account</li><li>15 languages</li><li>Phones, tablets and foldables</li>
   </ul>
 </section>
 
 <section class="band boost" id="boost">
   <div class="split">
-    <figure class="phone"><img src="{{root}}assets/img/screen-boost-720.webp" srcset="{{root}}assets/img/screen-boost-360.webp 360w, {{root}}assets/img/screen-boost-720.webp 720w" sizes="(max-width: 860px) 70vw, 340px" width="720" height="1600" loading="lazy" alt="Boost mode preparing a game: background apps closed, account sync paused and Do Not Disturb on, with two steps still running"></figure>
+    <figure class="phone"><img src="{{root}}assets/img/screen-check-720.webp" srcset="{{root}}assets/img/screen-check-360.webp 360w, {{root}}assets/img/screen-check-720.webp 720w" sizes="(max-width: 860px) 70vw, 340px" width="720" height="1600" loading="lazy" alt="Pre-match check for a sample game: battery, temperature, memory and storage are fine, ping is high, and boost lists what it will change"></figure>
     <div>
       <h2>One tap changes these. Quitting changes them back.</h2>
       <p>Boost runs before each match you start. Hudix Pro writes down your settings first, so they are restored when you finish, even if the app was closed unexpectedly.</p>
@@ -43,7 +43,6 @@
           <tr><th scope="row"><svg aria-hidden="true"><use href="#i-dnd"/></svg>Notifications</th><td>Silenced. Starred contacts and repeat callers still ring</td><td>Your own Do Not Disturb setting</td></tr>
           <tr><th scope="row"><svg aria-hidden="true"><use href="#i-auto"/></svg>Account sync</th><td>Paused</td><td>Back on</td></tr>
           <tr><th scope="row"><svg aria-hidden="true"><use href="#i-screen_on"/></svg>Screen</th><td>Stays awake in lobbies and loading screens</td><td>Dims and locks as usual</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-net_off"/></svg>Other apps’ internet <em>optional</em></th><td>Held back while the game is on screen. Your game and voice chat stay online</td><td>Every app back online</td></tr>
           <tr><th scope="row"><svg aria-hidden="true"><use href="#i-memory"/></svg>Background apps <em>Android 13 and older</em></th><td>Closed: all of them, or only the ones you pick</td><td>Open them again when you like</td></tr>
         </tbody>
       </table>
@@ -71,7 +70,6 @@
   <ul class="strip" tabindex="0" aria-label="App screenshots">
     <li><div class="phone"><img src="{{root}}assets/img/screen-dashboard-360.webp" srcset="{{root}}assets/img/screen-dashboard-360.webp 360w, {{root}}assets/img/screen-dashboard-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Home dashboard with live Wi-Fi and mobile data ping, memory, heat and battery gauges, and boost mode on"></div><h3>Compare Wi-Fi and mobile data</h3><p>Live ping on both, side by side, so you know which one to play on.</p></li>
     <li><div class="phone"><img src="{{root}}assets/img/screen-library-360.webp" srcset="{{root}}assets/img/screen-library-360.webp 360w, {{root}}assets/img/screen-library-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Game library with six sample games in a grid, sorted by recent"></div><h3>All your games in one launcher</h3><p>Found automatically. Each can have its own HUD, boost and sound settings.</p></li>
-    <li><div class="phone"><img src="{{root}}assets/img/screen-check-360.webp" srcset="{{root}}assets/img/screen-check-360.webp 360w, {{root}}assets/img/screen-check-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Pre-match check with battery, temperature, memory and storage fine, and a warning that ping is high"></div><h3>A check before you queue</h3><p>Battery, heat, memory, storage and ping. Here it warns that ping is high.</p></li>
     <li><div class="phone"><img src="{{root}}assets/img/screen-auto-360.webp" srcset="{{root}}assets/img/screen-auto-360.webp 360w, {{root}}assets/img/screen-auto-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Auto game mode switched on, with the two permissions it uses"></div><h3>Auto game mode</h3><p>Optional. Open a game from anywhere and game mode starts by itself.</p></li>
     <li><div class="phone"><img src="{{root}}assets/img/screen-graphics-360.webp" srcset="{{root}}assets/img/screen-graphics-360.webp 360w, {{root}}assets/img/screen-graphics-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Graphics guide suggesting low graphics quality and the highest frame rate for a mid-range device"></div><h3>A graphics guide, not a GFX tool</h3><p>What to pick in each game’s own menu. No game files are touched.</p></li>
     <li><div class="phone"><img src="{{root}}assets/img/screen-hardware-360.webp" srcset="{{root}}assets/img/screen-hardware-360.webp 360w, {{root}}assets/img/screen-hardware-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Hardware check rating the device as mid-range, with memory and Vulkan lifting it and the 60 Hz screen holding it back"></div><h3>Know your phone’s class</h3><p>An estimate from its memory, screen and graphics support, with the reasons.</p></li>
@@ -108,19 +106,18 @@
 <section class="band private" id="privacy">
   <div class="split even">
     <div>
-      <h2>Your matches stay your business</h2>
-      <p>The app has no ads, no analytics and no third-party SDKs. There is no Hudix server for it to send anything to. Your play history lives on your device, and you can wipe it in Settings.</p>
-      <p>It goes online for one thing: timing a connection to a public server to show your ping.</p>
+      <h2>You choose what gets shared</h2>
+      <p>No ads and no account. Your games, settings and play history live on your device, and you can wipe them in Settings.</p>
+      <p>The app goes online to time your ping, and to send usage and crash reports if you share them. Reports go through Google Firebase and leave out the names of your games. One switch turns them off.</p>
       <p><a class="link" href="{{root}}privacy/">Read the privacy policy</a></p>
     </div>
     <div>
       <h3>Permissions, and what each is for</h3>
       <dl class="perms">
         <div><dt>Display over other apps</dt><dd>The HUD</dd></div>
-        <div><dt>Usage access</dt><dd>Knowing when a game opens or closes</dd></div>
+        <div><dt>Usage access</dt><dd>Knowing when a game opens or closes, and which apps to close</dd></div>
         <div><dt>Do Not Disturb</dt><dd>Silencing notifications during a match</dd></div>
         <div><dt>Modify system settings</dt><dd>Brightness and rotation lock, if you use them</dd></div>
-        <div><dt>VPN</dt><dd>The optional internet pause, which runs only on your device</dd></div>
         <div><dt>Notifications</dt><dd>Session controls and match summaries</dd></div>
       </dl>
       <p class="quiet">All optional. Say no and only that feature is skipped.</p>
@@ -135,9 +132,9 @@
   <div class="qa">
     <details><summary>When can I download Hudix Pro?</summary><p>{{#live}}Now. It is on <a href="{{playUrl}}" rel="noopener">Google Play</a>.{{/live}}{{^live}}It isn’t on Google Play yet. Version {{version}} is being tested, and the download button will appear on this page when the listing goes live.{{/live}}</p></details>
     <details><summary>Will it increase my FPS?</summary><p>We don’t promise that. Boost clears the way for the game: fewer interruptions and, where Android allows it, fewer apps in memory. How much that helps depends on your phone and the game. For frame rate, the graphics guide usually makes the bigger difference, because it tells you what to set inside the game.</p></details>
-    <details><summary>Can it lower my ping?</summary><p>No app on your phone can move a game’s server closer. Hudix Pro shows ping on Wi-Fi and mobile data so you can pick the better one, and it can pause other apps’ internet so downloads and backups don’t compete with your match. A built-in check measures whether the pause helps on your connection.</p></details>
-    <details><summary>Can I get banned for using it?</summary><p>Hudix Pro never edits game files, reads game memory or injects anything into a game. It uses only the features Android gives to ordinary apps. Each game sets its own rules, though, so check them if you’re unsure. Some games show a warning when a VPN is on. If yours does, leave the internet pause off.</p></details>
-    <details><summary>Why does it ask for a VPN?</summary><p>Only the optional internet pause uses it. Android has no other way for an app to hold back other apps’ internet. The VPN runs entirely on your phone, connects to no server, and stops when you leave the game. If you already use another VPN, Hudix Pro leaves it alone and skips the pause.</p></details>
+    <details><summary>Can it lower my ping?</summary><p>No app on your phone can move a game’s server closer. Hudix Pro shows ping on Wi-Fi and mobile data so you can pick the better one. Pausing account sync also keeps some background traffic out of your match.</p></details>
+    <details><summary>Can I get banned for using it?</summary><p>Hudix Pro never edits game files, reads game memory or injects anything into a game. It uses only the features Android gives to ordinary apps. Each game sets its own rules, though, so check them if you’re unsure.</p></details>
+    <details><summary>What does the app send?</summary><p>Ping tests, which only time a connection to a public server, and usage and crash reports if you share them. Reports go through Google Firebase and cover things like the features you use, session figures and errors. You choose when you first open the app, and can change it in Settings &gt; About. The <a href="{{root}}privacy/#reports">privacy policy</a> lists everything.</p></details>
     <details><summary>Can family still call me during a match?</summary><p>Yes. By default your starred contacts can ring, and so can anyone who calls twice within 15 minutes. You can change that to all contacts, everyone or no one.</p></details>
     <details><summary>Which phones and games does it work with?</summary><p>Phones, tablets and foldables with Android {{minAndroid}} or newer. It can launch any game or app installed on your device. A few features depend on your Android version: heat levels need Android 10 or newer, and closing background apps works on Android 13 and older.</p></details>
     <details><summary>Does it run in the background all the time?</summary><p>No. It runs while a game session is active. If you turn on auto game mode, it also waits quietly for a game to open and shows a notification while it does, with a button to turn it off.</p></details>
