@@ -3,6 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:63px;-webkit-text-size-adjust:100%}
 html.ready{scroll-behavior:smooth}
+.doc section{scroll-margin-top:20px}
 body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.005em}
 h1{font-size:clamp(2.6rem,6.2vw,5rem);font-weight:900}
