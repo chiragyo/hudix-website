@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chiragyo.github.io/hudix-website/sitemap.xml

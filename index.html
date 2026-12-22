@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudix Pro: Game Mode Launcher with a Live HUD for Android</title>
+<meta name="description" content="Hudix Pro is an Android game launcher with a live HUD. One tap silences notifications, pauses background sync and shows ping, battery heat and free RAM.">
+<link rel="canonical" href="https://chiragyo.github.io/hudix-website/"><meta property="og:url" content="https://chiragyo.github.io/hudix-website/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hudix Pro"><meta property="og:title" content="Hudix Pro: Game Mode Launcher with a Live HUD for Android"><meta property="og:description" content="Hudix Pro is an Android game launcher with a live HUD. One tap silences notifications, pauses background sync and shows ping, battery heat and free RAM."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://chiragyo.github.io/hudix-website/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Game mode on: a masked game soldier behind the Hudix Pro HUD.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#06343c"><meta name="color-scheme" content="dark">
+<link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png"><link rel="apple-touch-icon" href="./assets/img/icon-180.png"><link rel="manifest" href="./site.webmanifest">
+<link rel="preload" href="./assets/fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/site.css?v=c8d93c00">
+<script src="./assets/js/site.js?v=ed43254e" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Hudix Pro","url":"https://chiragyo.github.io/hudix-website/"},{"@type":"SoftwareApplication","@id":"https://chiragyo.github.io/hudix-website/#app","name":"Hudix Pro","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8.0 and newer","softwareVersion":"1.13.0","description":"Android game mode launcher with a live HUD for ping, battery temperature and free memory.","url":"https://chiragyo.github.io/hudix-website/","image":"https://chiragyo.github.io/hudix-website/assets/img/icon-512.png","screenshot":"https://chiragyo.github.io/hudix-website/assets/img/screen-dashboard-720.webp"}]}</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="mg" x1="30" y1="34" x2="80" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#c8ff3d"/><stop offset="1" stop-color="#38e1ff"/></linearGradient></defs><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11,21h-1l1,-7H7.5c-0.58,0 -0.57,-0.32 -0.38,-0.66 0.19,-0.34 0.05,-0.08 0.07,-0.12C8.48,10.94 10.42,7.54 13,3h1l-1,7h3.5c0.49,0 0.56,0.33 0.47,0.51l-0.07,0.15C12.96,17.55 11,21 11,21z"/></symbol><symbol id="i-hud" viewBox="0 0 24 24"><path d="M21,3H3C1.9,3 1,3.9 1,5v14c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V5C23,3.9 22.1,3 21,3zM21,19H3V5h18V19zM5,7h7v4H5V7z"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M4,8h4V4H4V8zM10,20h4v-4h-4V20zM4,20h4v-4H4V20zM4,14h4v-4H4V14zM10,14h4v-4h-4V14zM16,4v4h4V4H16zM10,8h4V4h-4V8zM16,14h4v-4h-4V14zM16,20h4v-4h-4V20z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><path d="M12,6v3l4,-4 -4,-4v3c-4.42,0 -8,3.58 -8,8 0,1.57 0.46,3.03 1.24,4.26L6.7,14.8c-0.45,-0.83 -0.7,-1.79 -0.7,-2.8 0,-3.31 2.69,-6 6,-6zM18.76,7.74L17.3,9.2c0.44,0.84 0.7,1.79 0.7,2.8 0,3.31 -2.69,6 -6,6v-3l-4,4 4,4v-3c4.42,0 8,-3.58 8,-8 0,-1.57 -0.46,-3.03 -1.24,-4.26z"/></symbol><symbol id="i-net_off" viewBox="0 0 24 24"><path d="M22.99,9C19.15,5.16 13.8,3.76 8.84,4.78l2.52,2.52c3.47,-0.17 6.99,1.05 9.63,3.7l2,-2zM18.99,13c-1.29,-1.29 -2.84,-2.13 -4.49,-2.56l3.53,3.53 0.96,-0.97zM2,3.05L5.07,6.1C3.6,6.82 2.22,7.78 1,9l1.99,2c1.24,-1.24 2.67,-2.16 4.2,-2.77l2.24,2.24C7.81,10.89 6.27,11.73 5,13v0.01L6.99,15c1.36,-1.36 3.14,-2.04 4.92,-2.06L18.98,20l1.27,-1.26L3.29,1.79 2,3.05zM9,17l3,3 3,-3c-1.65,-1.66 -4.34,-1.66 -6,0z"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1,9l2,2c4.97,-4.97 13.03,-4.97 18,0l2,-2C16.93,2.93 7.08,2.93 1,9zM9,17l3,3 3,-3c-1.65,-1.66 -4.34,-1.66 -6,0zM5,13l2,2c2.76,-2.76 7.24,-2.76 10,0l2,-2C15.14,9.14 8.87,9.14 5,13z"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M3,17v2h6v-2H3zM3,5v2h10V5H3zM13,21v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zM21,13v-2H11v2h10zM15,9h2V7h4V5h-4V3h-2v6z"/></symbol><symbol id="i-insights" viewBox="0 0 24 24"><path d="M5,9.2h3V19H5zM10.6,5h2.8v14h-2.8zM16.2,13H19v6h-2.8z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M15,13V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v8c-1.21,0.91 -2,2.37 -2,4 0,2.76 2.24,5 5,5s5,-2.24 5,-5c0,-1.63 -0.79,-3.09 -2,-4zM11,5c0,-0.55 0.45,-1 1,-1s1,0.45 1,1h-1v1h1v2h-1v1h1v2h-2V5z"/></symbol><symbol id="i-battery" viewBox="0 0 24 24"><path d="M15.67,4H14V2h-4v2H8.33C7.6,4 7,4.6 7,5.33v15.33C7,21.4 7.6,22 8.33,22h7.33c0.74,0 1.34,-0.6 1.34,-1.33V5.33C17,4.6 16.4,4 15.67,4z"/></symbol><symbol id="i-memory" viewBox="0 0 24 24"><path d="M15,9H9v6h6V9zM13,13h-2v-2h2v2zM21,11V9h-2V7c0,-1.1 -0.9,-2 -2,-2h-2V3h-2v2h-2V3H9v2H7c-1.1,0 -2,0.9 -2,2v2H3v2h2v2H3v2h2v2c0,1.1 0.9,2 2,2h2v2h2v-2h2v2h2v-2h2c1.1,0 2,-0.9 2,-2v-2h2v-2h-2v-2h2zM17,17H7V7h10v10z"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><path d="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M15,1H9v2h6V1zM11,14h2V8h-2v6zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z"/></symbol><symbol id="i-display" viewBox="0 0 24 24"><path d="M17,1.01L7,1c-1.1,0 -2,0.9 -2,2v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3c0,-1.1 -0.9,-1.99 -2,-1.99zM17,19H7V5h10v14z"/></symbol><symbol id="i-touch" viewBox="0 0 24 24"><path d="M9,11.24V7.5a2.5,2.5 0,0 1,5 0v3.74c1.21,-0.81 2,-2.18 2,-3.74 0,-2.49 -2.01,-4.5 -4.5,-4.5S7,5.01 7,7.5c0,1.56 0.79,2.93 2,3.74zM18.84,15.87l-4.54,-2.26c-0.17,-0.07 -0.35,-0.11 -0.54,-0.11H13v-6c0,-0.83 -0.67,-1.5 -1.5,-1.5S10,6.67 10,7.5v10.74l-3.43,-0.72c-0.08,-0.01 -0.15,-0.03 -0.24,-0.03 -0.31,0 -0.59,0.13 -0.79,0.33l-0.79,0.8 4.94,4.94c0.27,0.27 0.65,0.44 1.06,0.44h6.79c0.75,0 1.33,-0.55 1.44,-1.28l0.75,-5.27c0.01,-0.07 0.02,-0.14 0.02,-0.2 0,-0.62 -0.38,-1.16 -0.91,-1.38z"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M3,3h8v8H3zM5,5v4h4V5zM13,3h8v8h-8zM15,5v4h4V5zM3,13h8v8H3zM5,15v4h4v-4zM16,13h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM19.93,11h-3c-0.11,-2.03 -0.56,-3.9 -1.28,-5.4A8.01,8.01 0,0 1,19.93 11zM12,4.04c0.83,1.2 1.78,3.53 1.95,6.96h-3.9C10.22,7.57 11.17,5.24 12,4.04zM8.35,5.6C7.63,7.1 7.18,8.97 7.07,11h-3a8.01,8.01 0,0 1,4.28 -5.4zM4.07,13h3c0.11,2.03 0.56,3.9 1.28,5.4A8.01,8.01 0,0 1,4.07 13zM12,19.96c-0.83,-1.2 -1.78,-3.53 -1.95,-6.96h3.9c-0.17,3.43 -1.12,5.76 -1.95,6.96zM15.65,18.4c0.72,-1.5 1.17,-3.37 1.28,-5.4h3a8.01,8.01 0,0 1,-4.28 5.4z"/></symbol><symbol id="i-dnd" viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM17,13H7v-2h10v2z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12,2A10,10 0,1 0,22 12,10 10,0 0,0 12,2zM12,20a8,8 0,1 1,8 -8,8 8,0 0,1 -8,8zM12,6a6,6 0,1 0,6 6,6 6,0 0,0 -6,-6zM12,16a4,4 0,1 1,4 -4,4 4,0 0,1 -4,4zM12,10.5a1.5,1.5 0,1 0,1.5 1.5,1.5 1.5,0 0,0 -1.5,-1.5z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8,5v14l11,-7z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z"/></symbol><symbol id="i-screen_on" viewBox="0 0 24 24"><path d="M9,21c0,0.55 0.45,1 1,1h4c0.55,0 1,-0.45 1,-1v-1H9v1zM12,2C8.14,2 5,5.14 5,9c0,2.38 1.19,4.47 3,5.74V17c0,0.55 0.45,1 1,1h6c0.55,0 1,-0.45 1,-1v-2.26c1.81,-1.27 3,-3.36 3,-5.74 0,-3.86 -3.14,-7 -7,-7z"/></symbol><symbol id="i-tile" viewBox="0 0 24 24"><path d="M21.58,16.09l-1.09,-7.66C20.21,6.46 18.52,5 16.53,5H7.47C5.48,5 3.79,6.46 3.51,8.43l-1.09,7.66C2.2,17.63 3.39,19 4.94,19h0c0.68,0 1.32,-0.27 1.8,-0.75L9,16h6l2.25,2.25c0.48,0.48 1.13,0.75 1.8,0.75h0C20.61,19 21.8,17.63 21.58,16.09zM11,11H9v2H8v-2H6v-1h2V8h1v2h2V11zM15,10c-0.55,0 -1,-0.45 -1,-1c0,-0.55 0.45,-1 1,-1s1,0.45 1,1C16,9.55 15.55,10 15,10zM17,13c-0.55,0 -1,-0.45 -1,-1c0,-0.55 0.45,-1 1,-1s1,0.45 1,1C18,12.55 17.55,13 17,13z"/></symbol><symbol id="i-mark" viewBox="22 35 64 42"><path fill="url(#mg)" fill-rule="evenodd" d="M35.00,37.95L46.40,37.95L49.25,41.27L58.75,41.27L61.60,37.95L73.00,37.95L79.65,44.60L83.45,64.55L79.65,74.05L73.95,75.00L65.40,63.60L42.60,63.60L34.05,75.00L28.35,74.05L24.55,64.55L28.35,44.60ZM57.51,42.85L47.77,53.37L52.83,53.37L50.10,61.55L60.23,50.25L55.17,50.25Z"/></symbol><symbol id="i-speed" viewBox="0 0 24 24"><path d="M20.38,8.57l-1.23,1.85a8,8 0,0 1,-0.22 7.58H5.07A8,8 0,0 1,15.58 6.85l1.85,-1.23A10,10 0,0 0,3.35 19a2,2 0,0 0,1.72 1h13.85a2,2 0,0 0,1.74 -1,10 10,0 0,0 -0.27,-10.44zM10.59,15.41a2,2 0,0 0,2.83 0l5.66,-8.49 -8.49,5.66a2,2 0,0 0,0 2.83z"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Hudix Pro home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Hudix</span><b>PRO</b></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="./features/">Features</a>
+    <a href="./#hud">Live HUD</a>
+    <a href="./#screens">Screenshots</a>
+    <a href="./guides/">Guides</a>
+    <a href="./#faq">FAQ</a>
+    <a class="btn small" href="./#download">Coming soon</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" data-mode="on">
+  <canvas class="streaks" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Your phone, in game mode.</h1>
+      <p class="lead">Hudix Pro is an Android game launcher with a live HUD. One tap silences notifications, pauses background sync and keeps ping, battery heat and free RAM in view. When you stop playing, every setting goes back.</p>
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Game mode demo"><span class="track"><span class="knob"></span></span><span class="switch-label" aria-hidden="true"><span>Game mode</span> <b class="when-on">on</b><b class="when-off">off</b></span></button>
+      <p class="hint">Flip it to see what your match looks like without it.</p>
+      <div class="cta">
+        <a class="btn" href="#download"><svg aria-hidden="true"><use href="#i-play"/></svg>Coming soon to Google Play</a>
+        <a class="link" href="#hud">Try the HUD</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="ring" aria-hidden="true"></span>
+      <img class="operator" src="./assets/img/operator-900.webp" srcset="./assets/img/operator-520.webp 520w, ./assets/img/operator-900.webp 900w" sizes="(max-width: 860px) 82vw, 46vw" width="900" height="1023" alt="A masked game soldier, the Hudix Pro artwork" fetchpriority="high">
+      <div class="hud hero-hud" aria-hidden="true"><i class="bar"></i><span class="m good"><svg><use href="#i-speed"/></svg>24 ms</span><span class="m"><svg><use href="#i-thermo"/></svg>33°</span><span class="m"><svg><use href="#i-battery"/></svg>92%</span></div>
+      <ul class="noise" aria-hidden="true">
+        <li><b>Group chat</b>You up? 😂 +14 messages</li>
+        <li><b>Cloud backup</b>Uploading 214 photos</li>
+        <li><b>App store</b>Updating 3 apps</li>
+        <li><b>Shopping</b>Flash sale ends in 10 min</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="facts">
+    <li>No ads</li><li>No subscription</li><li>No account</li><li>No tracking</li><li>15 languages</li><li>Phones, tablets and foldables</li>
+  </ul>
+</section>
+
+<section class="band boost" id="boost">
+  <div class="split">
+    <figure class="phone"><img src="./assets/img/screen-boost-720.webp" srcset="./assets/img/screen-boost-360.webp 360w, ./assets/img/screen-boost-720.webp 720w" sizes="(max-width: 860px) 70vw, 340px" width="720" height="1600" loading="lazy" alt="Boost mode preparing a game: background apps closed, account sync paused and Do Not Disturb on, with two steps still running"></figure>
+    <div>
+      <h2>One tap changes these. Quitting changes them back.</h2>
+      <p>Boost runs before each match you start. Hudix Pro writes down your settings first, so they are restored when you finish, even if the app was closed unexpectedly.</p>
+      <table class="swap">
+        <thead><tr><th scope="col">What</th><th scope="col">During the match</th><th scope="col">Afterwards</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-dnd"/></svg>Notifications</th><td>Silenced. Starred contacts and repeat callers still ring</td><td>Your own Do Not Disturb setting</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-auto"/></svg>Account sync</th><td>Paused</td><td>Back on</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-screen_on"/></svg>Screen</th><td>Stays awake in lobbies and loading screens</td><td>Dims and locks as usual</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-net_off"/></svg>Other apps’ internet <em>optional</em></th><td>Held back while the game is on screen. Your game and voice chat stay online</td><td>Every app back online</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#i-memory"/></svg>Background apps <em>Android 13 and older</em></th><td>Closed: all of them, or only the ones you pick</td><td>Open them again when you like</td></tr>
+        </tbody>
+      </table>
+      <p class="after">After every match, a report lists what boost did and what it couldn’t.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hudlab" id="hud">
+  <div class="stage">
+    <picture><source media="(max-width: 700px)" srcset="./assets/img/scene-tall-720.webp" width="720" height="936"><img src="./assets/img/scene-1600.webp" srcset="./assets/img/scene-800.webp 800w, ./assets/img/scene-1600.webp 1600w" sizes="100vw" width="1600" height="720" loading="lazy" alt="A game scene with a soldier in a ruined street at sunset"></picture>
+    <div class="stage-copy"><h2>The live HUD, exactly as busy as you want it</h2><p>Pick your numbers, drag it anywhere, tuck it to the edge. This demo uses sample readings.</p></div>
+    <div class="hud live" id="demo-hud" tabindex="0" role="group" aria-label="Demo HUD. Use the arrow keys to move it."></div>
+  </div>
+  <form class="controls" id="hud-form" aria-label="HUD demo settings">
+    <fieldset><legend>Style</legend><div class="seg"><label><input type="radio" name="style" value="mini" checked><span>Mini</span></label><label><input type="radio" name="style" value="detailed"><span>Detailed</span></label></div></fieldset>
+    <fieldset class="metrics"><legend>Show on the HUD</legend><div class="chips" id="metric-chips"></div></fieldset>
+    <fieldset><legend><label for="opacity">Opacity</label></legend><input type="range" id="opacity" min="40" max="100" value="100"></fieldset>
+    <p id="hud-note" role="status">Mini shows up to three values. Ping, temperature and battery come first.</p>
+  </form>
+</section>
+
+<section class="band screens" id="screens">
+  <div class="head"><div><h2>Inside the app</h2><p>Real screens from Hudix Pro 1.13.0, captured on an Android emulator. The games shown are made-up samples.</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Previous screenshots"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><button type="button" data-dir="1" aria-label="More screenshots"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></div></div>
+  <ul class="strip" tabindex="0" aria-label="App screenshots">
+    <li><div class="phone"><img src="./assets/img/screen-dashboard-360.webp" srcset="./assets/img/screen-dashboard-360.webp 360w, ./assets/img/screen-dashboard-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Home dashboard with live Wi-Fi and mobile data ping, memory, heat and battery gauges, and boost mode on"></div><h3>Compare Wi-Fi and mobile data</h3><p>Live ping on both, side by side, so you know which one to play on.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-library-360.webp" srcset="./assets/img/screen-library-360.webp 360w, ./assets/img/screen-library-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Game library with six sample games in a grid, sorted by recent"></div><h3>All your games in one launcher</h3><p>Found automatically. Each can have its own HUD, boost and sound settings.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-check-360.webp" srcset="./assets/img/screen-check-360.webp 360w, ./assets/img/screen-check-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Pre-match check with battery, temperature, memory and storage fine, and a warning that ping is high"></div><h3>A check before you queue</h3><p>Battery, heat, memory, storage and ping. Here it warns that ping is high.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-auto-360.webp" srcset="./assets/img/screen-auto-360.webp 360w, ./assets/img/screen-auto-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Auto game mode switched on, with the two permissions it uses"></div><h3>Auto game mode</h3><p>Optional. Open a game from anywhere and game mode starts by itself.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-graphics-360.webp" srcset="./assets/img/screen-graphics-360.webp 360w, ./assets/img/screen-graphics-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Graphics guide suggesting low graphics quality and the highest frame rate for a mid-range device"></div><h3>A graphics guide, not a GFX tool</h3><p>What to pick in each game’s own menu. No game files are touched.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-hardware-360.webp" srcset="./assets/img/screen-hardware-360.webp 360w, ./assets/img/screen-hardware-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Hardware check rating the device as mid-range, with memory and Vulkan lifting it and the 60 Hz screen holding it back"></div><h3>Know your phone’s class</h3><p>An estimate from its memory, screen and graphics support, with the reasons.</p></li>
+    <li><div class="phone"><img src="./assets/img/screen-tools-360.webp" srcset="./assets/img/screen-tools-360.webp 360w, ./assets/img/screen-tools-720.webp 720w" sizes="270px" width="360" height="800" loading="lazy" alt="Tools screen with boost, network check, graphics guide, test kit, reflex trainer and HUD only"></div><h3>Tools for the rest</h3><p>Touch and dead pixel tests, controller drift, and a 30-second reflex trainer.</p></li>
+  </ul>
+  <p class="more"><a class="link" href="./features/">See every feature</a></p>
+</section>
+
+<section class="band honest" id="honest">
+  <div class="honest-in">
+    <h2>What it won’t promise</h2>
+    <p class="big">No ordinary app can read another game’s FPS, change its resolution or move its server closer without going around Android’s rules. So Hudix Pro doesn’t claim to.</p>
+    <dl>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>More FPS</dt><dd>Boost removes interruptions. It can’t make a phone faster than its hardware.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Lower ping</dt><dd>It measures your connection so you can choose the better one. It can’t change the route to a game’s server.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Edited game files</dt><dd>It never touches a game’s files or memory, and never injects anything.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-close"/></svg>Mystery numbers</dt><dd>Every reading says what it measures. Ping is a connection to a public server, not the game’s own.</dd></div>
+    </dl>
+    <p><a class="link" href="./guides/do-game-boosters-work/">Read: do game booster apps really work?</a></p>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Add your games</h3><p>Hudix Pro finds the games it recognises. You can add any other app you play.</p></li>
+    <li><h3>Turn on what you want</h3><p>Switch on boost, choose who can still call, and pick the numbers for your HUD. Permissions are asked only when a feature needs one.</p></li>
+    <li><h3>Play</h3><p>Tap Enter game mode, use the home screen widget, or let auto game mode start for you. Tap the HUD for brightness, volume and a timer.</p></li>
+    <li><h3>See what happened</h3><p>Quit the game and your settings return. The report shows time played, battery used, heat, ping and what boost did.</p></li>
+  </ol>
+  <figure class="tablet"><img src="./assets/img/store-tablet-1600.webp" srcset="./assets/img/store-tablet-800.webp 800w, ./assets/img/store-tablet-1600.webp 1600w" sizes="(max-width: 1240px) 92vw, 1160px" width="1600" height="900" loading="lazy" alt="Hudix Pro on a tablet: live status on the left, a grid of games on the right"><figcaption>On tablets and unfolded foldables, status and games sit side by side. Store artwork with sample games and readings.</figcaption></figure>
+</section>
+
+<section class="band private" id="privacy">
+  <div class="split even">
+    <div>
+      <h2>Your matches stay your business</h2>
+      <p>The app has no ads, no analytics and no third-party SDKs. There is no Hudix server for it to send anything to. Your play history lives on your device, and you can wipe it in Settings.</p>
+      <p>It goes online for one thing: timing a connection to a public server to show your ping.</p>
+      <p><a class="link" href="./privacy/">Read the privacy policy</a></p>
+    </div>
+    <div>
+      <h3>Permissions, and what each is for</h3>
+      <dl class="perms">
+        <div><dt>Display over other apps</dt><dd>The HUD</dd></div>
+        <div><dt>Usage access</dt><dd>Knowing when a game opens or closes</dd></div>
+        <div><dt>Do Not Disturb</dt><dd>Silencing notifications during a match</dd></div>
+        <div><dt>Modify system settings</dt><dd>Brightness and rotation lock, if you use them</dd></div>
+        <div><dt>VPN</dt><dd>The optional internet pause, which runs only on your device</dd></div>
+        <div><dt>Notifications</dt><dd>Session controls and match summaries</dd></div>
+      </dl>
+      <p class="quiet">All optional. Say no and only that feature is skipped.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band faq" id="faq">
+  <h2>Questions players ask</h2>
+  <div class="qa">
+    <details><summary>When can I download Hudix Pro?</summary><p>It isn’t on Google Play yet. Version 1.13.0 is being tested, and the download button will appear on this page when the listing goes live.</p></details>
+    <details><summary>Will it increase my FPS?</summary><p>We don’t promise that. Boost clears the way for the game: fewer interruptions and, where Android allows it, fewer apps in memory. How much that helps depends on your phone and the game. For frame rate, the graphics guide usually makes the bigger difference, because it tells you what to set inside the game.</p></details>
+    <details><summary>Can it lower my ping?</summary><p>No app on your phone can move a game’s server closer. Hudix Pro shows ping on Wi-Fi and mobile data so you can pick the better one, and it can pause other apps’ internet so downloads and backups don’t compete with your match. A built-in check measures whether the pause helps on your connection.</p></details>
+    <details><summary>Can I get banned for using it?</summary><p>Hudix Pro never edits game files, reads game memory or injects anything into a game. It uses only the features Android gives to ordinary apps. Each game sets its own rules, though, so check them if you’re unsure. Some games show a warning when a VPN is on. If yours does, leave the internet pause off.</p></details>
+    <details><summary>Why does it ask for a VPN?</summary><p>Only the optional internet pause uses it. Android has no other way for an app to hold back other apps’ internet. The VPN runs entirely on your phone, connects to no server, and stops when you leave the game. If you already use another VPN, Hudix Pro leaves it alone and skips the pause.</p></details>
+    <details><summary>Can family still call me during a match?</summary><p>Yes. By default your starred contacts can ring, and so can anyone who calls twice within 15 minutes. You can change that to all contacts, everyone or no one.</p></details>
+    <details><summary>Which phones and games does it work with?</summary><p>Phones, tablets and foldables with Android 8.0 or newer. It can launch any game or app installed on your device. A few features depend on your Android version: heat levels need Android 10 or newer, and closing background apps works on Android 13 and older.</p></details>
+    <details><summary>Does it run in the background all the time?</summary><p>No. It runs while a game session is active. If you turn on auto game mode, it also waits quietly for a game to open and shows a notification while it does, with a button to turn it off.</p></details>
+    <details><summary>What does it cost?</summary><p>It’s a paid app with a single purchase. There are no ads, subscriptions or in-app purchases. Google Play shows the price for your country.</p></details>
+    <details><summary>Where are the reviews?</summary><p>There aren’t any yet, because the app hasn’t launched. This page will only ever show real Google Play reviews, word for word.</p></details>
+  </div>
+</section>
+
+<section class="last" id="download">
+  <canvas class="streaks" aria-hidden="true"></canvas>
+  <img src="./assets/img/icon-192.png" width="112" height="112" loading="lazy" alt="Hudix Pro app icon">
+  
+  <h2>Coming soon to Google Play</h2>
+  <p>Version 1.13.0 is in testing now. When it launches, this is where the download button will be. Until then, please don’t install Hudix Pro from anywhere else.</p>
+  <a class="btn" href="./features/">Explore the features</a>
+  <p class="quiet">Android 8.0 and newer</p>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="./" aria-label="Hudix Pro home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Hudix</span><b>PRO</b></a>
+      <p>A game mode launcher with a live HUD for Android 8.0 and newer.</p>
+    </div>
+    <nav aria-label="App"><h2>App</h2><a href="./features/">Features</a><a href="./#hud">Live HUD demo</a><a href="./#how">How it works</a><a href="./#download">Download</a></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><a href="./guides/do-game-boosters-work/">Do game boosters work?</a><a href="./guides/check-ping-on-android/">Check your ping</a><a href="./guides/phone-heat-while-gaming/">Stop your phone overheating</a></nav>
+    <nav aria-label="Legal"><h2>Legal and contact</h2><a href="./privacy/">Privacy policy</a><a href="./terms/">Terms of use</a></nav>
+  </div>
+  <p class="fine">© 2026 Hudix Pro. Google Play and Android are trademarks of Google LLC. Hudix Pro is not affiliated with any game maker or phone maker; their names belong to their owners.</p>
+</footer>
+
+</body>
+</html>
