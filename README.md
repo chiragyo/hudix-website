@@ -16,24 +16,24 @@ Needs Node 18 or newer. There is nothing to install.
 
 `dist/` is generated and not committed. All links are relative, so the site works at a domain root or in a subfolder.
 
-## Before launch
+## Settings
 
-Everything below is set in `site.config.json`.
+Everything below is in `site.config.json`.
 
-1. **`siteUrl`**: the final address, currently the GitHub Pages address. Without it there are no canonical links, share image or sitemap. The `SITE_URL` environment variable overrides it.
-2. **`legal`**: developer name, contact email, postal address, court city (Gujarat), hosting provider and effective date. Empty fields show as highlighted placeholders on the privacy and terms pages.
-3. Have a lawyer review `src/pages/privacy/` and `src/pages/terms/`. They were written from the app's code and are not legal advice.
-4. **When the app is public on Google Play**, set `play.live` to `true`. Every "Coming soon" button becomes a Play Store link. Set `play.price` only if it matches the Play listing.
+- **`play`**: the app has been on Google Play since 25 December 2026, so `live` is `true` and every button links to the store. Keep `price`, `priceCurrency` and `priceLabel` the same as the Play listing: they appear on the home page and in the structured data. `developer` is the developer name shown on Play.
+- **`app.version`**: the version live on Google Play, used in the structured data.
+- **`siteUrl`**: the site's address, used for canonical links, the share image and the sitemap. The `SITE_URL` environment variable overrides it.
+- **`legal`**: details on the privacy and terms pages. They were written from the app's code and are not legal advice, so have a lawyer review them.
 
 ## Reviews
 
-`src/data/reviews.json` is empty because the app has no Google Play reviews yet, and the section stays hidden while it is. Add only genuine Play reviews, copied word for word, each with its link. Do not add ratings to the structured data.
+`src/data/reviews.json` is empty because the app had no Google Play reviews when last checked (31 December 2026), and the section stays hidden while it is. Add only genuine Play reviews, copied word for word, each with its link. Do not add ratings to the structured data.
 
 ## When the app changes
 
-- Update `app.version` and `app.minAndroid` in `site.config.json`.
+- Once the new version is live on Google Play, update `app.version` and `app.minAndroid` in `site.config.json`.
 - Check the features page, the FAQ and the privacy policy against the new release, especially permissions, network requests, Firebase events (the app’s `docs/ANALYTICS.md`) and backup behaviour. Change `legal.effectiveDate` whenever a policy changes.
-- Replace screenshots if the screens changed.
+- Replace screenshots if the screens changed, and `icon-*`, `favicon.ico` and the `i-mark` symbol if the icon changed.
 
 ## Images
 

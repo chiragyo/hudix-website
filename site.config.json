@@ -1,12 +1,14 @@
 {
   "siteUrl": "https://chiragyo.github.io/hudix-website",
   "play": {
-    "live": false,
+    "live": true,
     "url": "https://play.google.com/store/apps/details?id=com.hudix.pro",
-    "price": null,
-    "priceCurrency": "INR"
+    "price": "70",
+    "priceCurrency": "INR",
+    "priceLabel": "₹70 in India",
+    "developer": "Mrityonjaya Games"
   },
-  "app": { "version": "1.13.0", "minAndroid": "8.0" },
+  "app": { "version": "0.0.1", "minAndroid": "8.0" },
   "legal": {
     "developerName": "Chirag Prajapati",
     "contactEmail": "team.mrityonjayagames@gmail.com",

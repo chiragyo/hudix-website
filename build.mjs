@@ -65,7 +65,7 @@ for (const file of (await walk('src/pages')).filter((f) => f.endsWith('.html')))
   const url = siteUrl ? `${siteUrl}/${route}` : '';
 
   const graph = [];
-  const app = { '@type': 'SoftwareApplication', '@id': `${siteUrl}/#app`, name: 'Hudix Pro', applicationCategory: 'UtilitiesApplication', operatingSystem: `Android ${cfg.app.minAndroid} and newer`, softwareVersion: cfg.app.version, description: 'Android game mode launcher with a live HUD for ping, battery temperature and free memory.', ...(siteUrl && { url: `${siteUrl}/`, image: `${siteUrl}/assets/img/icon-512.png`, screenshot: `${siteUrl}/assets/img/screen-dashboard-720.webp` }), ...(cfg.play.live && { installUrl: cfg.play.url }), ...(cfg.play.live && cfg.play.price != null && { offers: { '@type': 'Offer', price: cfg.play.price, priceCurrency: cfg.play.priceCurrency } }) };
+  const app = { '@type': 'SoftwareApplication', '@id': `${siteUrl}/#app`, name: 'Hudix Pro', applicationCategory: 'UtilitiesApplication', operatingSystem: `Android ${cfg.app.minAndroid} and newer`, softwareVersion: cfg.app.version, description: 'Android game mode launcher with a live HUD for ping, battery temperature and free memory.', author: { '@type': 'Organization', name: cfg.play.developer }, ...(siteUrl && { url: `${siteUrl}/`, image: `${siteUrl}/assets/img/icon-512.png`, screenshot: `${siteUrl}/assets/img/screen-dashboard-720.webp` }), ...(cfg.play.live && { installUrl: cfg.play.url }), ...(cfg.play.live && cfg.play.price != null && { offers: { '@type': 'Offer', price: cfg.play.price, priceCurrency: cfg.play.priceCurrency, url: cfg.play.url, availability: 'https://schema.org/InStock' } }) };
   if (route === '') graph.push({ '@type': 'WebSite', name: 'Hudix Pro', ...(url && { url }) }, app);
   if (page.article) graph.push({ '@type': 'Article', headline: page.heading, description: page.description, datePublished: page.article, dateModified: page.modified ?? page.article, author: { '@type': 'Organization', name: 'Hudix Pro' }, ...(url && { mainEntityOfPage: url, image: `${siteUrl}/assets/img/og.jpg` }) });
   if (siteUrl && page.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', ''], ...page.crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${siteUrl}/${p}` })) });
@@ -79,6 +79,7 @@ for (const file of (await walk('src/pages')).filter((f) => f.endsWith('.html')))
     jsonld: graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : '',
     cssV, jsV, live: cfg.play.live, version: esc(cfg.app.version), minAndroid: esc(cfg.app.minAndroid),
     playUrl: esc(`${cfg.play.url}&referrer=${encodeURIComponent('utm_source=website&utm_medium=cta')}`),
+    priceLabel: esc(cfg.play.priceLabel ?? ''), playDeveloper: esc(cfg.play.developer),
     hasReviews: reviews.length > 0, reviewsHtml,
     developer: todo(cfg.legal.developerName, 'DEVELOPER OR COMPANY LEGAL NAME'),
     email: cfg.legal.contactEmail ? `<a href="mailto:${esc(cfg.legal.contactEmail)}">${esc(cfg.legal.contactEmail)}</a>` : todo('', 'CONTACT EMAIL'),
